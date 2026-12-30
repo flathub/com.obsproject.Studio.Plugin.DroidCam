@@ -2,7 +2,7 @@ id: com.obsproject.Studio.Plugin.DroidCam
 branch: test
 runtime: com.obsproject.Studio
 runtime-version: beta
-sdk: org.kde.Sdk//6.8
+sdk: org.freedesktop.Sdk//26.08
 build-extension: true
 separate-locales: false
 build-options:
@@ -12,15 +12,16 @@ modules:
   - name: droidcam-obs
     buildsystem: simple
     build-commands:
-      - install -pD -t ${FLATPAK_DEST}/lib/obs-plugins                            bin/64bit/*
-      - install -pD -t ${FLATPAK_DEST}/share/obs/obs-plugins/droidcam-obs/locale  data/locale/*
+      - install -pD -m755 -t ${FLATPAK_DEST}/lib/obs-modules/plugins droidcam-obs.so
+      - install -pD -m644 -t ${FLATPAK_DEST}/share/obs/obs-modules/plugins/droidcam-obs  data/manifest.json
+      - install -pD -m644 -t ${FLATPAK_DEST}/share/obs/obs-modules/plugins/droidcam-obs/locale data/locale/*
     sources:
       - type: file
         path: com.obsproject.Studio.Plugin.DroidCam.metainfo.xml
 
       - type: archive
-        url: "https://github.com/dev47apps/droidcam-obs-plugin/releases/download/2.5.1/droidcam_obs_2.5.1_linux_x86_64.zip"
-        sha256: 67fda08f2342a30937405deb97c570316c70951c03a0ce2c9bc04b3b78960303
+        url: "https://github.com/dev47apps/droidcam-obs-plugin/releases/download/2.5.2/droidcam_obs_2.5.2_linux_x86_64.zip"
+        sha256: 7672a386d3ee4a124d880e113ee3130b0f71b36b428895eaa9c4a5d2254a01c6
 
     post-install:
       - install -Dm644 --target-directory=${FLATPAK_DEST}/share/metainfo ${FLATPAK_ID}.metainfo.xml
